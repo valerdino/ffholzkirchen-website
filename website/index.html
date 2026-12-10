@@ -43,8 +43,8 @@
         <h1>Freiwillige Feuerwehr Holzkirchen</h1>
         <p class="lead">Ehrenamtlich im Einsatz für unser Dorf in Unterfranken – für Hilfe, Gemeinschaft und Tradition.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#mitmachen">Mitmachen</a>
-          <a class="btn btn-ghost" href="#termine">Termine</a>
+          <a class="btn btn-primary magnetic" href="#mitmachen">Mitmachen</a>
+          <a class="btn btn-ghost magnetic" href="#termine">Termine</a>
         </div>
       </div>
       <img class="hero-logo" src="img/logo.png" alt="Wappen der Freiwilligen Feuerwehr Holzkirchen">
@@ -54,30 +54,23 @@
 
   <!-- NOTRUF -->
   <section class="emergency" aria-labelledby="notruf-titel">
-    <div class="wrap">
-      <div class="emergency-head">
-        <a class="emergency-num" href="tel:112">112</a>
-        <div>
-          <h2 id="notruf-titel">Richtig Notruf absetzen</h2>
-          <p>Feuerwehr und Rettungsdienst erreichst du europaweit kostenlos unter <strong>112</strong>. Ruhig bleiben – die Leitstelle führt dich durch das Gespräch.</p>
-        </div>
-      </div>
-      <ol class="w-fragen">
-        <li><strong>Wo</strong> ist es passiert?<small>Ort, Straße, Hausnummer, Stockwerk – das Wichtigste zuerst</small></li>
-        <li><strong>Was</strong> ist passiert?<small>Brand, Unfall, Unwetter, eingeklemmte Person …</small></li>
-        <li><strong>Wie viele</strong> Betroffene?<small>Anzahl der Verletzten oder gefährdeten Personen</small></li>
-        <li><strong>Welche</strong> Verletzungen oder Gefahren?<small>z.&nbsp;B. Bewusstlosigkeit, Rauch, auslaufende Stoffe</small></li>
-        <li><strong>Warten</strong> auf Rückfragen!<small>Nicht auflegen – die Leitstelle beendet das Gespräch</small></li>
-      </ol>
+    <div class="wrap emergency-inner">
+      <a class="emergency-num magnetic" href="tel:112" aria-label="Notruf 112 anrufen">112</a>
+      <h2 id="notruf-titel">Richtig Notruf absetzen</h2>
+        <ol class="w-fragen">
+          <li><strong>Wo</strong> ist es passiert?</li>
+          <li><strong>Was</strong> ist passiert?</li>
+          <li><strong>Wie viele</strong> Betroffene?</li>
+          <li><strong>Welche</strong> Verletzungen oder Gefahren?</li>
+          <li><strong>Warten</strong> auf Rückfragen!</li>
+        </ol>
     </div>
   </section>
 
   <!-- TERMINE -->
   <section id="termine" class="section section-alt">
-    <div class="wrap">
-      <p class="eyebrow">Termine &amp; Veranstaltungen</p>
-      <h2>Was bei uns los ist</h2>
-
+    <div class="wrap" data-reveal>
+      <h2>Termine</h2>
       <!--
         TERMINE: kommen aus der Google-Tabelle. Netlify holt sie über die Datei _redirects ab,
         damit Besucher keine Verbindung zu Google aufbauen. Der Tabellen-Link steht in _redirects.
@@ -85,136 +78,118 @@
       <div id="termine-liste" class="termine" data-src="/termine.csv">
         <p class="muted">Termine werden geladen …</p>
       </div>
-
     </div>
   </section>
 
   <!-- ÜBER UNS -->
   <section id="ueber-uns" class="section">
-    <div class="wrap two-col">
-      <div>
-        <p class="eyebrow">Über uns</p>
+    <div class="wrap about">
+      <div data-reveal>
         <h2>Feuerwehr aus dem Ort, für den Ort</h2>
         <p>Seit 1896 helfen wir Menschen in Not – rund um die Uhr und ehrenamtlich. 2026 feierten wir unser 130-jähriges Bestehen gemeinsam mit dem FC Holzkirchen.</p>
         <p>Heute prägen vor allem technische Hilfeleistungen unseren Einsatzalltag. Dafür üben wir regelmäßig in zwei Gruppen und gemeinsam mit den Feuerwehren aus Remlingen und Uettingen.</p>
         <p>Feuerwehr heißt aber auch Gemeinschaft: Kappenabend, Bayerischer Abend und Christbaumfeier gehören bei uns fest dazu.</p>
         <blockquote class="motto">„Gott, hilf uns Mensch und Heimat schützen“<small>Leitspruch auf unserer Fahne von 1971</small></blockquote>
-        <a class="btn btn-outline" href="chronik.html">Unsere Chronik seit 1896</a>
+        <a class="text-link" href="chronik.html">Unsere Chronik seit 1896 →</a>
       </div>
-      <img class="about-img" src="img/team-gruppe2-mlf.jpg" alt="Einsatzkräfte der FF Holzkirchen vor dem MLF" loading="lazy">
+      <div data-reveal>
+        <img class="photo tilt" data-tilt src="img/team-gruppe2-mlf.jpg" alt="Einsatzkräfte der FF Holzkirchen vor dem MLF" loading="lazy">
+      </div>
     </div>
+
     <div class="wrap">
-      <ul class="stats">
-        <li><strong>1896</strong><span>gegründet</span></li>
-        <li><strong>rund 30</strong><span>Aktive in zwei Gruppen</span></li>
-        <li><strong>Jugendwehr</strong><span>für Jugendliche ab 12</span></li>
-        <li><strong>Kinderfeuerwehr</strong><span>in Planung</span></li>
-      </ul>
+      <dl class="facts" data-reveal>
+        <div><dt>1896</dt><dd>gegründet</dd></div>
+        <div><dt>rund 30</dt><dd>Aktive in zwei Gruppen</dd></div>
+        <div><dt>ab 12</dt><dd>Jugendwehr</dd></div>
+        <div><dt>geplant</dt><dd>Kinderfeuerwehr</dd></div>
+      </dl>
     </div>
-    <div class="wrap team-block">
-      <h3>Unsere Vorstandschaft</h3>
-      <div class="team-grid">
-        <ul class="leaders">
-          <li><span>1. Kommandant</span><strong>Sebastian Huppmann</strong></li>
-          <li><span>2. Kommandant</span><strong>Markus Folly</strong></li>
-          <li><span>1. Vorstand</span><strong>Daniel Bachmann</strong></li>
-          <li><span>2. Vorstand</span><strong>Klaus Neumann</strong></li>
-          <li><span>Jugendwart</span><strong>Patrick Pilsner</strong></li>
-        </ul>
-        <figure class="team-photo">
-          <img src="img/team-vorstandschaft-2026.jpg" alt="Die Vorstandschaft der FF Holzkirchen 2026" loading="lazy">
-          <figcaption>Die Vorstandschaft 2026</figcaption>
-        </figure>
+
+    <div class="wrap team" data-reveal>
+      <figure class="team-photo tilt" data-tilt>
+        <img src="img/team-vorstandschaft-2026.jpg" alt="Die Vorstandschaft der FF Holzkirchen 2026" loading="lazy">
+      </figure>
+      <div>
+        <h3>Vorstandschaft 2026</h3>
+        <dl class="leaders">
+          <div><dt>1. Kommandant</dt><dd>Sebastian Huppmann</dd></div>
+          <div><dt>2. Kommandant</dt><dd>Markus Folly</dd></div>
+          <div><dt>1. Vorstand</dt><dd>Daniel Bachmann</dd></div>
+          <div><dt>2. Vorstand</dt><dd>Klaus Neumann</dd></div>
+          <div><dt>Jugendwart</dt><dd>Patrick Pilsner</dd></div>
+        </dl>
       </div>
     </div>
   </section>
 
-  <!-- FAHRZEUG -->
-  <section id="fahrzeug" class="section">
-    <div class="wrap two-col reverse">
-      <div class="photo-stack">
-        <img src="img/fahrzeug-geraeteraum.jpg" alt="Einsatzkraft am geöffneten Geräteraum des Fahrzeugs" loading="lazy">
-        <img src="img/fahrzeug-heck.jpg" alt="Heck des Feuerwehrfahrzeugs mit Pumpe" loading="lazy">
+  <!-- FAHRZEUGE -->
+  <section id="fahrzeuge" class="section section-alt">
+    <div class="wrap">
+      <h2 data-reveal>Fahrzeuge</h2>
+      <div class="vehicles" data-reveal>
+        <article class="vehicle tilt" data-tilt>
+          <span class="callsign">Florian Holzkirchen 47/1</span>
+          <h3>MLF 600</h3>
+          <p>Unser Mittleres Löschfahrzeug von Ziegler ist seit 2018 im Dienst und hat das LF 8 von 1983 abgelöst. An Bord: Löschwasser, Pumpe, Schläuche, Atemschutz und Werkzeug für die technische Hilfe.</p>
+        </article>
+        <article class="vehicle tilt" data-tilt>
+          <span class="callsign">Florian Holzkirchen 14/1</span>
+          <h3>MTW</h3>
+          <p>Unser Mannschaftstransportwagen, ein Ford Transit, bringt weitere Einsatzkräfte und Material zur Einsatzstelle – und ist auch bei Übungen, Lehrgängen und mit der Jugendwehr unterwegs.</p>
+        </article>
       </div>
-      <div>
-        <p class="eyebrow">Fahrzeuge &amp; Technik</p>
-        <h2>Unsere Fahrzeuge</h2>
-        <p><strong>MLF 600 – Florian Holzkirchen 47/1.</strong> Unser Mittleres Löschfahrzeug von Ziegler ist seit 2018 im Dienst und hat das LF 8 von 1983 abgelöst. An Bord: Löschwasser, Pumpe, Schläuche, Atemschutz und Werkzeug für die technische Hilfe.</p>
-        <p><strong>MTW – Florian Holzkirchen 14/1.</strong> Unser Mannschaftstransportwagen, ein Ford Transit, bringt weitere Einsatzkräfte und Material zur Einsatzstelle – und ist auch bei Übungen, Lehrgängen und mit der Jugendwehr unterwegs.</p>
+      <div class="gallery" data-reveal>
+        <button class="tilt" data-tilt data-full="img/fahrzeug-front.jpg"><img src="img/fahrzeug-front.jpg" alt="Einsatzkraft vor dem MLF" loading="lazy"></button>
+        <button class="tilt" data-tilt data-full="img/kabine.jpg"><img src="img/kabine.jpg" alt="Einsatzkraft mit Atemschutz in der Fahrzeugkabine" loading="lazy"></button>
+        <button class="tilt" data-tilt data-full="img/geraeteraum-2.jpg"><img src="img/geraeteraum-2.jpg" alt="Einsatzkraft am Geräteraum" loading="lazy"></button>
       </div>
     </div>
   </section>
 
   <!-- MITMACHEN -->
-  <section id="mitmachen" class="section cta">
-    <img class="cta-bg" src="img/umkleide.jpg" alt="">
-    <div class="wrap cta-inner">
-      <p class="eyebrow">Mitmachen</p>
-      <h2>Nutze die Chance.</h2>
-      <p class="lead">Dein Haken an der Wand wartet schon. Wir suchen Menschen aus Holzkirchen, die anpacken wollen – Vorkenntnisse brauchst du keine.</p>
+  <section id="mitmachen" class="join">
+    <div class="wrap join-inner" data-reveal>
+      <div>
+        <h2>Nutze die Chance.</h2>
+        <p>Dein Haken an der Wand wartet schon. Wir suchen Menschen aus Holzkirchen, die anpacken wollen – Vorkenntnisse brauchst du keine.</p>
+      </div>
       <ul class="checks">
-        <li>Ausbildung von Grund auf – wir bringen dir alles bei</li>
-        <li>Komplette Schutzausrüstung wird gestellt</li>
-        <li>Starke Kameradschaft und Feste im Ort</li>
-        <li>Für Frauen und Männer, ab 12 Jahren in der Jugendwehr</li>
-        <li>Eine Kinderfeuerwehr ist in Planung</li>
+        <li>Ausbildung von Grund auf</li>
+        <li>Schutzausrüstung wird gestellt</li>
+        <li>Kameradschaft und Feste im Ort</li>
+        <li>Jugendwehr ab 12 Jahren</li>
       </ul>
-      <p>Sprich einfach einen unserer Kommandanten oder Vorstände an – oder schreib uns.</p>
-      <a class="btn btn-primary" href="#kontakt">Jetzt melden</a>
+      <a class="btn btn-light magnetic" href="#kontakt">Jetzt melden</a>
     </div>
   </section>
 
-  <!-- GALERIE -->
-  <section id="galerie" class="section">
-    <div class="wrap">
-      <p class="eyebrow">Fotos</p>
-      <h2>Einblicke</h2>
-      <div class="gallery">
-        <button data-full="img/kabine.jpg"><img src="img/kabine.jpg" alt="Einsatzkraft mit Atemschutz in der Fahrzeugkabine" loading="lazy"></button>
-        <button data-full="img/geraeteraum-2.jpg"><img src="img/geraeteraum-2.jpg" alt="Einsatzkraft am Geräteraum" loading="lazy"></button>
-        <button data-full="img/fahrzeug-front.jpg"><img src="img/fahrzeug-front.jpg" alt="Einsatzkraft vor dem Fahrzeug" loading="lazy"></button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ANFAHRT -->
-  <section id="anfahrt" class="section">
-    <div class="wrap two-col">
-      <div>
-        <p class="eyebrow">Anfahrt</p>
-        <h2>So findest du uns</h2>
-        <p>Das Feuerwehrhaus liegt etwas außerhalb von Holzkirchen an der Nibelungenstraße in Richtung Wüstenzell. Bitte die Ausfahrt der Fahrzeughalle immer freihalten.</p>
-        <div class="address-line">
-          <address><strong>Feuerwehrhaus Holzkirchen</strong><br>Nibelungenstraße<br>97292 Holzkirchen</address>
-          <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=49.7799663,9.673494" target="_blank" rel="noopener">Route planen</a>
-        </div>
-      </div>
-      <div class="map-embed" id="map">
-        <div class="map-consent">
-          <span class="map-pin" aria-hidden="true">📍</span>
-          <button type="button" class="btn btn-primary" id="map-load">Karte anzeigen</button>
-          <small>Mit Klick wird Google Maps geladen. Dabei werden Daten (z.&nbsp;B. deine IP-Adresse) an Google übertragen. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</small>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- KONTAKT -->
-  <section id="kontakt" class="section section-alt">
-    <div class="wrap two-col">
-      <div>
-        <p class="eyebrow">Kontakt</p>
-        <h2>Sprich uns an</h2>
+  <!-- KONTAKT & ANFAHRT -->
+  <section id="kontakt" class="section">
+    <div class="wrap contact">
+      <div data-reveal>
+        <h2>Kontakt &amp; Anfahrt</h2>
         <p>Fragen, Interesse am Mitmachen oder Hilfe bei einer Veranstaltung? Schreib uns einfach.</p>
+        <ul class="contact-links">
+          <li><a href="mailto:info@ff-holzkirchen-ufr.de">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            info@ff-holzkirchen-ufr.de</a></li>
+          <li><a href="https://www.instagram.com/ffholzkirchen" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg>
+            @ffholzkirchen</a></li>
+        </ul>
+        <div class="address">
+          <address><strong>Feuerwehrhaus Holzkirchen</strong><br>Nibelungenstraße, 97292 Holzkirchen</address>
+          <p>Am westlichen Ortsrand in Richtung Wüstenzell. Bitte die Ausfahrt der Fahrzeughalle immer freihalten.</p>
+          <a class="btn btn-primary magnetic" href="https://www.google.com/maps/dir/?api=1&amp;destination=49.7799663,9.673494" target="_blank" rel="noopener">Route planen</a>
+        </div>
       </div>
-      <div class="links">
-        <a class="link-card" href="https://www.instagram.com/ffholzkirchen" target="_blank" rel="noopener">
-          <span class="link-icon" aria-hidden="true">📷</span><span><strong>Instagram</strong><small>@ffholzkirchen<br>Einsätze, Übungen &amp; Bilder</small></span>
-        </a>
-        <a class="link-card" href="mailto:info@ff-holzkirchen-ufr.de">
-          <span class="link-icon" aria-hidden="true">✉️</span><span><strong>E-Mail</strong><small>info@ff-holzkirchen-ufr.de</small></span>
-        </a>
-      </div>
+      <figure class="map" data-reveal>
+        <picture>
+          <source media="(max-width: 600px)" srcset="img/karte-holzkirchen-mobil.svg">
+          <img src="img/karte-holzkirchen.svg" alt="Kartenskizze von Holzkirchen: Das Feuerwehrhaus liegt am westlichen Ortsrand an der Straße nach Wüstenzell. Nach Norden geht die Remlinger Straße Richtung Remlingen, nach Osten zwei Straßen Richtung Uettingen." width="1000" height="480" loading="lazy">
+        </picture>
+      </figure>
     </div>
   </section>
 
@@ -239,31 +214,8 @@
   <img alt="">
 </dialog>
 
+<script src="site.js"></script>
 <script>
-  const btn = document.querySelector('.menu-btn'), nav = document.getElementById('nav');
-  btn.addEventListener('click', () => {
-    const open = nav.classList.toggle('open');
-    btn.setAttribute('aria-expanded', open);
-  });
-  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-    nav.classList.remove('open'); btn.setAttribute('aria-expanded', false);
-  }));
-
-  const box = document.querySelector('.lightbox'), boxImg = box.querySelector('img');
-  document.querySelectorAll('.gallery button').forEach(b => b.addEventListener('click', () => {
-    boxImg.src = b.dataset.full; boxImg.alt = b.querySelector('img').alt; box.showModal();
-  }));
-  box.addEventListener('click', e => { if (e.target === box) box.close(); });
-
-  document.getElementById('year').textContent = new Date().getFullYear();
-  // Jahre seit Gründung 1896 – aktualisiert sich jedes Jahr von selbst
-  document.querySelectorAll('.jahre').forEach(el => el.textContent = new Date().getFullYear() - 1896);
-
-  // Google Maps erst nach Klick laden (Datenschutz)
-  document.getElementById('map-load').addEventListener('click', () => {
-    document.getElementById('map').innerHTML = '<iframe title="Karte: Feuerwehrhaus Holzkirchen" src="https://maps.google.com/maps?q=49.7799663,9.673494&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>';
-  });
-
   // Termine aus Google-Tabelle (CSV) laden
   (async () => {
     const box = document.getElementById('termine-liste');
@@ -304,14 +256,14 @@
       const mon = d => d.toLocaleDateString('de-DE', { month: 'short' }).replace('.', '').toUpperCase();
       const lang = d => d.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
       const [n, ...rest] = termine;
-      let html = `<article class="next-event">
+      let html = `<article class="next-event tilt" data-tilt>
         <div class="date-block"><span>${tag(n.d)}</span><strong>${n.d.getDate()}</strong><span>${mon(n.d)}</span></div>
         <div>
           <span class="badge badge-next">Nächster Termin</span>
           <h3>${esc(n.titel)}</h3>
           <p class="next-meta">${lang(n.d)}${n.uhrzeit ? ' · ' + esc(n.uhrzeit) + ' Uhr' : ''}${n.ort ? '<br>' + esc(n.ort) : ''}</p>
           ${n.info ? `<p>${esc(n.info)}</p>` : ''}
-          ${n.flyer ? `<a class="btn btn-primary" href="${esc(n.flyer)}" target="_blank" rel="noopener">Flyer ansehen</a>` : ''}
+          ${n.flyer ? `<a class="btn btn-primary magnetic" href="${esc(n.flyer)}" target="_blank" rel="noopener">Flyer ansehen</a>` : ''}
         </div>
       </article>`;
       if (rest.length) html += '<ul class="termin-liste">' + rest.map(t => `<li>
@@ -320,6 +272,7 @@
           ${t.flyer ? `<a class="tl-flyer" href="${esc(t.flyer)}" target="_blank" rel="noopener">Flyer</a>` : ''}
         </li>`).join('') + '</ul>';
       box.innerHTML = html;
+      window.ffEffects && window.ffEffects(box);
     } catch (e) {
       box.innerHTML = leer;
     }

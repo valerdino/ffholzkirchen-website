@@ -52,13 +52,6 @@
     <p>© <span id="year">2026</span> Freiwillige Feuerwehr Holzkirchen</p>
   </div>
 </footer>
-<script>
-  const btn = document.querySelector('.menu-btn'), nav = document.getElementById('nav');
-  btn.addEventListener('click', () => {
-    const open = nav.classList.toggle('open');
-    btn.setAttribute('aria-expanded', open);
-  });
-  document.getElementById('year').textContent = new Date().getFullYear();
-</script>
+<script src="site.js"></script>
 </body>
 </html>
