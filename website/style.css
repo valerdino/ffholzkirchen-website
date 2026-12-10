@@ -317,3 +317,12 @@ button, .btn, .tl-flyer, .emergency-num, .menu-btn, .nav a { -webkit-user-select
 .nf-links { list-style: none; padding: 0; margin: 0 0 1.4em; display: grid; gap: 8px; }
 .nf-links a { font-weight: 700; text-decoration: none; font-size: 1.1rem; }
 @media (hover: hover) and (pointer: fine) { .nf-links a:hover { text-decoration: underline; } }
+
+/* Kästen leicht grau auf weißem Grund */
+:root { --card: #f2f2f3; }
+.section-alt { background: var(--bg); }
+.next-event, .termin-liste li, .termine-leer, .vehicle, .chronik-teaser { background: var(--card); }
+.next-event { box-shadow: none; }
+.chronik-teaser { border-color: transparent; }
+.skeleton { background: linear-gradient(90deg, var(--card) 0%, #f8f8f9 50%, var(--card) 100%); }
+#termine { border-top: 1px solid var(--line); }
