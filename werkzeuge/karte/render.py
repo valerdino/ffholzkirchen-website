@@ -114,9 +114,6 @@ for r in rank:
         col = '#fffbe6' if r == 'secondary' else '#ffffff'
         add(f'<path d="{" ".join(roads[r])}" fill="none" stroke="{col}" stroke-width="{STYLE[r][0]*k}" stroke-linecap="round" stroke-linejoin="round"/>')
 
-# Weg zum Sportplatz hervorheben (Sportplatzstraße)
-sp = [e for e in ways.values() if e.get('tags', {}).get('name') == 'Sportplatzstraße']
-add(f'<path d="{" ".join(path(pts(e)) for e in sp)}" fill="none" stroke="#c41a1e" stroke-opacity=".55" stroke-width="{2.2*k}" stroke-dasharray="1 5" stroke-linecap="round"/>')
 
 # Straßennamen entlang der Straßen
 defs = []
@@ -131,7 +128,7 @@ def longest_named(name):
         if not best or L > best[0]: best = (L, inside)
     return best
 fs_street = 11 if variant == 'desktop' else 12
-street_names = ['Remlinger Straße', 'Sportplatzstraße', 'Alte Straße'] if variant == 'desktop' else []
+street_names = ['Remlinger Straße', 'Alte Straße'] if variant == 'desktop' else []
 for i, name in enumerate(street_names):
     b = longest_named(name)
     if not b or b[0] < 60: continue
@@ -159,7 +156,7 @@ poi(49.78088382, 9.68034505, 'Benediktushof', CLOISTER, dx=14, dy=18 if big else
 pit = [e for e in ways.values() if e.get('tags', {}).get('leisure') == 'pitch' and e.get('tags', {}).get('sport') == 'soccer']
 # Sportplatz Holzkirchen = der nördliche bei 49.786
 sx_, sy_ = 49.7863, 9.67315
-poi(sx_, sy_, 'Sportplatz', BALL, dx=14, dy=5)
+# Sportplatz als Richtungsschild (siehe chips.json)
 
 # Ortsname
 x, y = P(*((49.7852, 9.6880) if variant == 'desktop' else (49.7852, 9.6858)))
