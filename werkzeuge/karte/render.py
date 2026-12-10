@@ -145,13 +145,14 @@ def poi(lat, lon, label, glyph, dx=14, dy=5, anchor='start'):
         f'<text class="poi" x="{x+dx:.1f}" y="{y+dy:.1f}" text-anchor="{anchor}">{label}</text></g>')
 
 CROSS = '<path d="M0 -6v12M-4 -2.5h8" stroke-width="2.2" stroke-linecap="round" fill="none"/>'
+SQUARE = '<rect x="-5" y="-5" width="10" height="10" rx="2" fill="none" stroke-width="1.8"/><circle r="1.6" stroke="none"/>'
 TOWN = '<path d="M-6 5v-6l6-4 6 4v6z" stroke="none"/><path d="M-3 5v-3h6v3" fill="#8e8e93" stroke="none"/>'
 CLOISTER = '<path d="M-6 5v-5h12v5z M-6 0l6-5 6 5" stroke="none"/>'
 BALL = '<circle r="4.5" fill="none" stroke-width="1.6"/><path d="M0 -4.5v9M-4.5 0h9" stroke-width="1"/>'
 
 big = variant == 'desktop'
 poi(49.7834161, 9.6817194, 'St. Michael', CROSS, dx=0, dy=-16, anchor='middle')
-poi(49.7812571, 9.6791616, 'Rathaus', TOWN, dx=0, dy=-16, anchor='middle')
+poi(49.78121505, 9.67888045, 'Marktplatz', SQUARE, dx=0, dy=-16, anchor='middle')
 poi(49.78088382, 9.68034505, 'Benediktushof', CLOISTER, dx=14, dy=18 if big else 18)
 pit = [e for e in ways.values() if e.get('tags', {}).get('leisure') == 'pitch' and e.get('tags', {}).get('sport') == 'soccer']
 # Sportplatz Holzkirchen = der nördliche bei 49.786
