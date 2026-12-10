@@ -42,10 +42,6 @@
         <p class="hero-badge">Seit 1896 · <span class="jahre">130</span> Jahre Ehrenamt</p>
         <h1>Freiwillige Feuerwehr Holzkirchen</h1>
         <p class="lead">Ehrenamtlich im Einsatz für unser Dorf in Unterfranken – für Hilfe, Gemeinschaft und Tradition.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary magnetic" href="#mitmachen">Mitmachen</a>
-          <a class="btn btn-ghost magnetic" href="#termine">Termine</a>
-        </div>
       </div>
       <img class="hero-logo" src="img/logo.png" alt="Wappen der Freiwilligen Feuerwehr Holzkirchen">
     </div>
@@ -152,7 +148,7 @@
     <div class="wrap join-inner" data-reveal>
       <div>
         <h2>Nutze die Chance.</h2>
-        <p>Dein Haken an der Wand wartet schon. Wir suchen Menschen aus Holzkirchen, die anpacken wollen – Vorkenntnisse brauchst du keine.</p>
+        <p>Dein Haken an der Wand wartet schon. Wir suchen Menschen aus Holzkirchen, die anpacken wollen – Vorkenntnisse brauchst du keine. Sprich uns einfach an oder schreib an <a href="mailto:info@ff-holzkirchen-ufr.de">info@ff-holzkirchen-ufr.de</a>.</p>
       </div>
       <ul class="checks">
         <li>Ausbildung von Grund auf</li>
@@ -160,7 +156,6 @@
         <li>Kameradschaft und Feste im Ort</li>
         <li>Jugendwehr ab 12 Jahren</li>
       </ul>
-      <a class="btn btn-light magnetic" href="#kontakt">Jetzt melden</a>
     </div>
   </section>
 
@@ -263,7 +258,7 @@
           <h3>${esc(n.titel)}</h3>
           <p class="next-meta">${lang(n.d)}${n.uhrzeit ? ' · ' + esc(n.uhrzeit) + ' Uhr' : ''}${n.ort ? '<br>' + esc(n.ort) : ''}</p>
           ${n.info ? `<p>${esc(n.info)}</p>` : ''}
-          ${n.flyer ? `<a class="btn btn-primary magnetic" href="${esc(n.flyer)}" target="_blank" rel="noopener">Flyer ansehen</a>` : ''}
+          ${n.flyer ? `<a class="tl-flyer" href="${esc(n.flyer)}" target="_blank" rel="noopener">Flyer ansehen</a>` : ''}
         </div>
       </article>`;
       if (rest.length) html += '<ul class="termin-liste">' + rest.map(t => `<li>
