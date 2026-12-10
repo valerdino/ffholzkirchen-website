@@ -296,7 +296,7 @@
           <h3>${esc(n.titel)}</h3>
           <p class="next-meta">${lang(n.d)}${n.uhrzeit ? ' · ' + esc(n.uhrzeit) + ' Uhr' : ''}${n.ort ? '<br>' + esc(n.ort) : ''}</p>
           ${n.info ? `<p>${esc(n.info)}</p>` : ''}
-          <p class="next-actions">${n.flyer ? `<a class="tl-flyer" href="${esc(n.flyer)}" target="_blank" rel="noopener">Flyer ansehen</a>` : ''}${kal(n, 'In Kalender')}</p>
+          <p class="next-actions">${n.flyer ? `<a class="tl-flyer" href="${esc(n.flyer)}" target="_blank" rel="noopener">Flyer ansehen</a>` : ''}${kal(n, 'Kalender')}</p>
         </div>
       </article>`;
       if (rest.length) html += '<ul class="termin-liste">' + rest.map(t => `<li>
