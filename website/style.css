@@ -300,3 +300,20 @@ button, .btn, .tl-flyer, .emergency-num, .menu-btn, .nav a { -webkit-user-select
 .lightbox-cap { margin: 10px 0 0; color: #fff; text-align: center; font-size: .95rem; }
 .lightbox-cap:empty { display: none; }
 .lightbox img { width: min(92vw, 960px); height: auto; max-height: 82vh; object-fit: contain; }
+
+/* Termine: Kalender-Link */
+.next-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 4px 0 0; }
+.tl-actions { margin-left: auto; display: flex; align-items: center; gap: 14px; white-space: nowrap; }
+.tl-actions .tl-flyer { margin-left: 0; }
+.tl-cal { font-weight: 700; font-size: .9rem; text-decoration: none; }
+.tl-cal::before { content: "+ "; }
+@media (hover: hover) and (pointer: fine) { .tl-cal:hover { text-decoration: underline; } }
+@media (max-width: 600px) { .tl-actions { margin-left: 0; margin-top: 6px; } }
+
+/* Fehlerseite */
+.notfound { padding: clamp(48px, 9vw, 110px) 0; max-width: 640px; }
+.nf-code { font-size: clamp(4rem, 14vw, 7rem); font-weight: 900; line-height: .9; color: var(--red); letter-spacing: -.04em; margin-bottom: .15em; }
+.notfound h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
+.nf-links { list-style: none; padding: 0; margin: 0 0 1.4em; display: grid; gap: 8px; }
+.nf-links a { font-weight: 700; text-decoration: none; font-size: 1.1rem; }
+@media (hover: hover) and (pointer: fine) { .nf-links a:hover { text-decoration: underline; } }

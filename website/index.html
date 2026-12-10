@@ -9,7 +9,9 @@
   <meta property="og:title" content="Freiwillige Feuerwehr Holzkirchen">
   <meta property="og:description" content="Ehrenamtlich im Einsatz für Holzkirchen und Wüstenzell – seit 1896. Deine Feuerwehr in Unterfranken.">
   <meta property="og:image" content="img/fahrzeug-front.jpg">
-  <link rel="icon" href="img/logo.png">
+  <link rel="icon" href="img/favicon-64.png" type="image/png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -256,6 +258,28 @@
       const tag = d => d.toLocaleDateString('de-DE', { weekday: 'short' });
       const mon = d => d.toLocaleDateString('de-DE', { month: 'short' });
       const lang = d => d.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      // Kalendereintrag (.ics) – mit Uhrzeit 2 Stunden, ohne Uhrzeit ganztägig
+      const pad = x => String(x).padStart(2, '0');
+      const icsText = s => s.replace(/\\/g, '\\\\').replace(/[,;]/g, m => '\\' + m).replace(/\n/g, '\\n');
+      const ics = t => {
+        const tag = `${t.d.getFullYear()}${pad(t.d.getMonth() + 1)}${pad(t.d.getDate())}`;
+        const z = /^(\d{1,2}):(\d{2})$/.exec(t.uhrzeit);
+        let zeit;
+        if (z) {
+          const ende = new Date(t.d); ende.setHours(+z[1] + 2, +z[2]);
+          zeit = `DTSTART;TZID=Europe/Berlin:${tag}T${pad(z[1])}${z[2]}00\r\nDTEND;TZID=Europe/Berlin:${ende.getFullYear()}${pad(ende.getMonth() + 1)}${pad(ende.getDate())}T${pad(ende.getHours())}${pad(ende.getMinutes())}00`;
+        } else {
+          const morgen = new Date(t.d); morgen.setDate(morgen.getDate() + 1);
+          zeit = `DTSTART;VALUE=DATE:${tag}\r\nDTEND;VALUE=DATE:${morgen.getFullYear()}${pad(morgen.getMonth() + 1)}${pad(morgen.getDate())}`;
+        }
+        const jetzt = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+        const text = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//FF Holzkirchen//Termine//DE', 'BEGIN:VEVENT',
+          `UID:${tag}-${encodeURIComponent(t.titel).slice(0, 40)}@ff-holzkirchen-ufr.de`, `DTSTAMP:${jetzt}`, zeit,
+          `SUMMARY:${icsText(t.titel)}`, t.ort && `LOCATION:${icsText(t.ort)}`, t.info && `DESCRIPTION:${icsText(t.info)}`,
+          'END:VEVENT', 'END:VCALENDAR'].filter(Boolean).join('\r\n');
+        return 'data:text/calendar;charset=utf-8,' + encodeURIComponent(text);
+      };
+      const kal = (t, label) => `<a class="tl-cal" href="${ics(t)}" download="${esc(t.titel.replace(/[^\wäöüÄÖÜß -]/g, '').trim().slice(0, 40) || 'Termin')}.ics">${label}</a>`;
       const [n, ...rest] = termine;
       let html = `<article class="next-event">
         <div class="date-block"><span>${tag(n.d)}</span><strong>${n.d.getDate()}</strong><span>${mon(n.d)}</span></div>
@@ -264,13 +288,13 @@
           <h3>${esc(n.titel)}</h3>
           <p class="next-meta">${lang(n.d)}${n.uhrzeit ? ' · ' + esc(n.uhrzeit) + ' Uhr' : ''}${n.ort ? '<br>' + esc(n.ort) : ''}</p>
           ${n.info ? `<p>${esc(n.info)}</p>` : ''}
-          ${n.flyer ? `<a class="tl-flyer" href="${esc(n.flyer)}" target="_blank" rel="noopener">Flyer ansehen</a>` : ''}
+          <p class="next-actions">${kal(n, 'In Kalender übernehmen')}${n.flyer ? `<a class="tl-flyer" href="${esc(n.flyer)}" target="_blank" rel="noopener">Flyer ansehen</a>` : ''}</p>
         </div>
       </article>`;
       if (rest.length) html += '<ul class="termin-liste">' + rest.map(t => `<li>
           <span class="tl-date">${t.d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' })}</span>
           <span><strong>${esc(t.titel)}</strong><small>${[t.uhrzeit && t.uhrzeit + ' Uhr', t.ort, t.info].filter(Boolean).map(esc).join(' · ')}</small></span>
-          ${t.flyer ? `<a class="tl-flyer" href="${esc(t.flyer)}" target="_blank" rel="noopener">Flyer</a>` : ''}
+          <span class="tl-actions">${kal(t, 'Kalender')}${t.flyer ? `<a class="tl-flyer" href="${esc(t.flyer)}" target="_blank" rel="noopener">Flyer</a>` : ''}</span>
         </li>`).join('') + '</ul>';
       box.innerHTML = html;
       window.ffEffects && window.ffEffects(box);
