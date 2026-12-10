@@ -34,11 +34,36 @@ if (box) {
   box.addEventListener('click', e => { if (e.target === box) box.close(); });
 }
 
-// Effekte: Einblenden beim Scrollen, magnetische Buttons, kippende Karten
+// Effekte nach Apple-Prinzipien: Federn statt fester Animationen, unterbrechbar,
+// Feedback schon beim Drücken, Einblenden beim Scrollen
 const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const maus = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-const reveal = 'IntersectionObserver' in window && !ruhig
+// Feder (kritisch gedämpft = kein Nachschwingen). Startet immer vom aktuellen Wert
+// und behält die Geschwindigkeit, wenn sich das Ziel mitten in der Bewegung ändert.
+function feder(anwenden, { response = 0.35, damping = 1 } = {}) {
+  const k = (2 * Math.PI / response) ** 2, c = 4 * Math.PI * damping / response;
+  const wert = {}, tempo = {}, ziel = {};
+  let raf = 0, zuletzt = 0;
+  const schritt = t => {
+    const dt = Math.min((t - zuletzt) / 1000, 1 / 30); zuletzt = t;
+    let inBewegung = false;
+    for (const key in ziel) {
+      const a = -k * (wert[key] - ziel[key]) - c * tempo[key];
+      tempo[key] += a * dt; wert[key] += tempo[key] * dt;
+      if (Math.abs(tempo[key]) > 0.005 || Math.abs(wert[key] - ziel[key]) > 0.005) inBewegung = true;
+      else { wert[key] = ziel[key]; tempo[key] = 0; }
+    }
+    anwenden(wert);
+    raf = inBewegung ? requestAnimationFrame(schritt) : 0;
+  };
+  return neu => {
+    for (const key in neu) { ziel[key] = neu[key]; wert[key] ??= 0; tempo[key] ??= 0; }
+    if (!raf) { zuletzt = performance.now(); raf = requestAnimationFrame(schritt); }
+  };
+}
+
+const reveal = 'IntersectionObserver' in window
   ? new IntersectionObserver(entries => entries.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add('is-in'); reveal.unobserve(e.target); }
     }), { rootMargin: '0px 0px -8% 0px' })
@@ -49,21 +74,21 @@ function ffEffects(root = document) {
   if (ruhig || !maus) return;
 
   root.querySelectorAll('.magnetic').forEach(el => {
+    const zu = feder(v => { el.style.setProperty('--mx', v.x.toFixed(2) + 'px'); el.style.setProperty('--my', v.y.toFixed(2) + 'px'); }, { response: 0.3 });
     el.addEventListener('pointermove', e => {
       const r = el.getBoundingClientRect();
-      const x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2;
-      el.style.transform = `translate(${x * 0.22}px, ${y * 0.32}px)`;
+      zu({ x: (e.clientX - r.left - r.width / 2) * 0.22, y: (e.clientY - r.top - r.height / 2) * 0.32 });
     });
-    el.addEventListener('pointerleave', () => el.style.transform = '');
+    el.addEventListener('pointerleave', () => zu({ x: 0, y: 0 }));
   });
 
   root.querySelectorAll('[data-tilt]').forEach(el => {
+    const zu = feder(v => { el.style.setProperty('--rx', v.x.toFixed(3) + 'deg'); el.style.setProperty('--ry', v.y.toFixed(3) + 'deg'); }, { response: 0.4 });
     el.addEventListener('pointermove', e => {
       const r = el.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-      el.style.transform = `perspective(900px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 7).toFixed(2)}deg)`;
+      zu({ x: -((e.clientY - r.top) / r.height - 0.5) * 5, y: ((e.clientX - r.left) / r.width - 0.5) * 7 });
     });
-    el.addEventListener('pointerleave', () => el.style.transform = '');
+    el.addEventListener('pointerleave', () => zu({ x: 0, y: 0 }));
   });
 }
 window.ffEffects = ffEffects;
