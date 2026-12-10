@@ -26,8 +26,8 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       # Klappt der Abruf nicht, bricht der Lauf ab und die bisherige Seite bleibt online.
@@ -37,9 +37,9 @@ jobs:
             "https://docs.google.com/spreadsheets/d/e/2PACX-1vRxgNsl5-x10E4A-yi7MRTvhFS8W52EYaX3n-OhTJdAuDfO_j64w-Wh2Hm7AU7X1uc0U5ewxn4la1Vw/pub?gid=1015565321&single=true&output=csv"
       - name: Kalenderdateien erzeugen
         run: TZ=Europe/Berlin node werkzeuge/termine/build.mjs
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: website
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
