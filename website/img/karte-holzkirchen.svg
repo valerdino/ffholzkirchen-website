@@ -506,5 +506,5 @@ text { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui,
 <g><rect x="150" y="412" width="134" height="30" rx="15.0" fill="#fff" fill-opacity=".94" stroke="#d6d3c9"/><text class="dest" x="217" y="432" text-anchor="middle">← Wüstenzell</text></g>
 <g><rect x="662" y="196" width="125" height="30" rx="15.0" fill="#fff" fill-opacity=".94" stroke="#d6d3c9"/><text class="dest" x="724" y="216" text-anchor="middle">Uettingen →</text></g>
 <g><rect x="560" y="8" width="125" height="30" rx="15.0" fill="#fff" fill-opacity=".94" stroke="#d6d3c9"/><text class="dest" x="622" y="28" text-anchor="middle">↑ Remlingen</text></g>
-<g><rect x="196" y="100" width="134" height="30" rx="15.0" fill="#fff" fill-opacity=".94" stroke="#d6d3c9"/><text class="dest" x="263" y="120" text-anchor="middle">↑ Sportplatz</text></g>
+<g><rect x="196" y="100" width="116" height="30" rx="15.0" fill="#fff" fill-opacity=".94" stroke="#d6d3c9"/><text class="dest" x="254" y="120" text-anchor="middle">Sportplatz</text></g>
 <rect x="610" y="442" width="190" height="18" fill="#fff" fill-opacity=".75"/><text class="attr" x="794" y="455" text-anchor="end">Kartendaten © OpenStreetMap-Mitwirkende</text></g></svg>
