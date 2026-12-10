@@ -74,7 +74,7 @@ function ffEffects(root = document) {
   if (ruhig || !maus) return;
 
   root.querySelectorAll('.magnetic').forEach(el => {
-    const zu = feder(v => { el.style.setProperty('--mx', v.x.toFixed(2) + 'px'); el.style.setProperty('--my', v.y.toFixed(2) + 'px'); }, { response: 0.3 });
+    const zu = feder(v => { el.style.transform = `translate(${v.x.toFixed(2)}px, ${v.y.toFixed(2)}px)`; }, { response: 0.3 });
     el.addEventListener('pointermove', e => {
       const r = el.getBoundingClientRect();
       zu({ x: (e.clientX - r.left - r.width / 2) * 0.22, y: (e.clientY - r.top - r.height / 2) * 0.32 });
@@ -83,7 +83,7 @@ function ffEffects(root = document) {
   });
 
   root.querySelectorAll('[data-tilt]').forEach(el => {
-    const zu = feder(v => { el.style.setProperty('--rx', v.x.toFixed(3) + 'deg'); el.style.setProperty('--ry', v.y.toFixed(3) + 'deg'); }, { response: 0.4 });
+    const zu = feder(v => { el.style.transform = `perspective(900px) rotateX(${v.x.toFixed(3)}deg) rotateY(${v.y.toFixed(3)}deg)`; }, { response: 0.4 });
     el.addEventListener('pointermove', e => {
       const r = el.getBoundingClientRect();
       zu({ x: -((e.clientY - r.top) / r.height - 0.5) * 5, y: ((e.clientX - r.left) / r.width - 0.5) * 7 });

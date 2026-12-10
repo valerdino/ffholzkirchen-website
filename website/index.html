@@ -2,7 +2,8 @@
 <html lang="de">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#181818">
   <title>Freiwillige Feuerwehr Holzkirchen</title>
   <meta name="description" content="Freiwillige Feuerwehr Holzkirchen (Unterfranken) – Einsatz, Ausbildung, Veranstaltungen und Mitmachen.">
   <meta property="og:title" content="Freiwillige Feuerwehr Holzkirchen">
@@ -43,7 +44,7 @@
         <h1>Freiwillige Feuerwehr Holzkirchen</h1>
         <p class="lead">Ehrenamtlich im Einsatz für unser Dorf in Unterfranken – für Hilfe, Gemeinschaft und Tradition.</p>
       </div>
-      <img class="hero-logo" src="img/logo.png" alt="Wappen der Freiwilligen Feuerwehr Holzkirchen">
+      <img class="hero-logo" src="img/logo.png" width="220" height="307" alt="Wappen der Freiwilligen Feuerwehr Holzkirchen">
     </div>
   </section>
   <div class="hazard" aria-hidden="true"></div>
@@ -72,7 +73,7 @@
         damit Besucher keine Verbindung zu Google aufbauen. Der Tabellen-Link steht in _redirects.
       -->
       <div id="termine-liste" class="termine" data-src="/termine.csv">
-        <p class="muted">Termine werden geladen …</p>
+        <div class="next-event skeleton" aria-hidden="true"></div><p class="sr-only">Termine werden geladen …</p>
       </div>
     </div>
   </section>
@@ -87,27 +88,27 @@
         <p>Feuerwehr heißt aber auch Gemeinschaft: Kappenabend, Bayerischer Abend und Christbaumfeier gehören bei uns fest dazu.</p>
         <blockquote class="motto">„Gott, hilf uns Mensch und Heimat schützen“<small>Leitspruch auf unserer Fahne von 1971</small></blockquote>
         <a class="chronik-teaser tilt" data-tilt href="chronik.html">
-          <img src="img/chronik-1971-fahnenweihe.jpg" alt="" loading="lazy">
+          <img src="img/chronik-1971-fahnenweihe.jpg" alt="" width="92" height="72" loading="lazy">
           <span><small>Chronik</small><strong>Unsere Geschichte seit 1896</strong><em>Zur Chronik →</em></span>
         </a>
       </div>
       <div data-reveal>
-        <img class="photo tilt" data-tilt src="img/team-gruppe2-mlf.jpg" alt="Einsatzkräfte der FF Holzkirchen vor dem MLF" loading="lazy">
+        <img class="photo" src="img/team-gruppe2-mlf.jpg" width="922" height="630" alt="Einsatzkräfte der FF Holzkirchen vor dem MLF" loading="lazy">
       </div>
     </div>
 
     <div class="wrap">
-      <dl class="facts" data-reveal>
-        <div><dt>1896</dt><dd>gegründet</dd></div>
-        <div><dt>rund 30</dt><dd>Aktive in zwei Gruppen</dd></div>
-        <div><dt>ab 12</dt><dd>Jugendwehr</dd></div>
-        <div><dt>geplant</dt><dd>Kinderfeuerwehr</dd></div>
+      <dl class="facts">
+        <div data-reveal style="--d:0ms"><dt>1896</dt><dd>gegründet</dd></div>
+        <div data-reveal style="--d:60ms"><dt>rund 30</dt><dd>Aktive in zwei Gruppen</dd></div>
+        <div data-reveal style="--d:110ms"><dt>ab 12</dt><dd>Jugendwehr</dd></div>
+        <div data-reveal style="--d:150ms"><dt>geplant</dt><dd>Kinderfeuerwehr</dd></div>
       </dl>
     </div>
 
     <div class="wrap team" data-reveal>
-      <figure class="team-photo tilt" data-tilt>
-        <img src="img/team-vorstandschaft-2026.jpg" alt="Die Vorstandschaft der FF Holzkirchen 2026" loading="lazy">
+      <figure class="team-photo">
+        <img src="img/team-vorstandschaft-2026.jpg" width="1400" height="1050" alt="Die Vorstandschaft der FF Holzkirchen 2026" loading="lazy">
       </figure>
       <div>
         <h3>Vorstandschaft 2026</h3>
@@ -126,22 +127,22 @@
   <section id="fahrzeuge" class="section section-alt">
     <div class="wrap">
       <h2 data-reveal>Fahrzeuge</h2>
-      <div class="vehicles" data-reveal>
-        <article class="vehicle tilt" data-tilt>
+      <div class="vehicles">
+        <article class="vehicle" data-reveal>
           <span class="callsign">Florian Holzkirchen 47/1</span>
           <h3>MLF 600</h3>
           <p>Unser Mittleres Löschfahrzeug von Ziegler ist seit 2018 im Dienst und hat das LF 8 von 1983 abgelöst. An Bord: Löschwasser, Pumpe, Schläuche, Atemschutz und Werkzeug für die technische Hilfe.</p>
         </article>
-        <article class="vehicle tilt" data-tilt>
+        <article class="vehicle" data-reveal style="--d:70ms">
           <span class="callsign">Florian Holzkirchen 14/1</span>
           <h3>MTW</h3>
           <p>Unser Mannschaftstransportwagen, ein Ford Transit, bringt weitere Einsatzkräfte und Material zur Einsatzstelle – und ist auch bei Übungen, Lehrgängen und mit der Jugendwehr unterwegs.</p>
         </article>
       </div>
-      <div class="gallery" data-reveal>
-        <button class="tilt" data-tilt data-full="img/fahrzeug-front.jpg"><img src="img/fahrzeug-front.jpg" alt="Einsatzkraft vor dem MLF" loading="lazy"></button>
-        <button class="tilt" data-tilt data-full="img/kabine.jpg"><img src="img/kabine.jpg" alt="Einsatzkraft mit Atemschutz in der Fahrzeugkabine" loading="lazy"></button>
-        <button class="tilt" data-tilt data-full="img/geraeteraum-2.jpg"><img src="img/geraeteraum-2.jpg" alt="Einsatzkraft am Geräteraum" loading="lazy"></button>
+      <div class="gallery">
+        <button class="tilt" data-tilt data-reveal style="--d:0ms" data-full="img/fahrzeug-front.jpg"><img src="img/fahrzeug-front.jpg" alt="Einsatzkraft vor dem MLF" loading="lazy"></button>
+        <button class="tilt" data-tilt data-reveal style="--d:60ms" data-full="img/kabine.jpg"><img src="img/kabine.jpg" alt="Einsatzkraft mit Atemschutz in der Fahrzeugkabine" loading="lazy"></button>
+        <button class="tilt" data-tilt data-reveal style="--d:110ms" data-full="img/geraeteraum-2.jpg"><img src="img/geraeteraum-2.jpg" alt="Einsatzkraft am Geräteraum" loading="lazy"></button>
       </div>
     </div>
   </section>
@@ -250,11 +251,11 @@
         .filter(t => t.d && t.titel && t.d >= heute)
         .sort((a, b) => a.d - b.d);
       if (!termine.length) { box.innerHTML = leer; return; }
-      const tag = d => d.toLocaleDateString('de-DE', { weekday: 'short' }).replace('.', '').toUpperCase() + '.';
-      const mon = d => d.toLocaleDateString('de-DE', { month: 'short' }).replace('.', '').toUpperCase();
+      const tag = d => d.toLocaleDateString('de-DE', { weekday: 'short' });
+      const mon = d => d.toLocaleDateString('de-DE', { month: 'short' });
       const lang = d => d.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
       const [n, ...rest] = termine;
-      let html = `<article class="next-event tilt" data-tilt>
+      let html = `<article class="next-event">
         <div class="date-block"><span>${tag(n.d)}</span><strong>${n.d.getDate()}</strong><span>${mon(n.d)}</span></div>
         <div>
           <span class="badge badge-next">Nächster Termin</span>
