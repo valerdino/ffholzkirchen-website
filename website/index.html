@@ -258,28 +258,36 @@
       const tag = d => d.toLocaleDateString('de-DE', { weekday: 'short' });
       const mon = d => d.toLocaleDateString('de-DE', { month: 'short' });
       const lang = d => d.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-      // Kalendereintrag (.ics) – mit Uhrzeit 2 Stunden, ohne Uhrzeit ganztägig
+      // Kalendereintrag: iPhone/iPad/Mac bekommen eine Kalenderdatei vom Server (öffnet direkt den Kalender),
+      // alle anderen Geräte die Vorlage von Google Kalender. Mit Uhrzeit 2 Stunden, ohne Uhrzeit ganztägig.
+      const apple = /iPhone|iPad|Macintosh/.test(navigator.userAgent);
       const pad = x => String(x).padStart(2, '0');
-      const icsText = s => s.replace(/\\/g, '\\\\').replace(/[,;]/g, m => '\\' + m).replace(/\n/g, '\\n');
-      const ics = t => {
-        const tag = `${t.d.getFullYear()}${pad(t.d.getMonth() + 1)}${pad(t.d.getDate())}`;
+      const ymd = d => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}`;
+      const kalLink = t => {
         const z = /^(\d{1,2}):(\d{2})$/.exec(t.uhrzeit);
-        let zeit;
+        if (apple) {
+          const q = new URLSearchParams({ titel: t.titel, datum: ymd(t.d) });
+          if (z) q.set('zeit', pad(z[1]) + z[2]);
+          if (t.ort) q.set('ort', t.ort);
+          if (t.info) q.set('info', t.info);
+          return '/termin.ics?' + q;
+        }
+        let dates;
         if (z) {
-          const ende = new Date(t.d); ende.setHours(+z[1] + 2, +z[2]);
-          zeit = `DTSTART;TZID=Europe/Berlin:${tag}T${pad(z[1])}${z[2]}00\r\nDTEND;TZID=Europe/Berlin:${ende.getFullYear()}${pad(ende.getMonth() + 1)}${pad(ende.getDate())}T${pad(ende.getHours())}${pad(ende.getMinutes())}00`;
+          const start = new Date(t.d); start.setHours(+z[1], +z[2]);
+          const ende = new Date(start); ende.setHours(ende.getHours() + 2);
+          const hm = d => `${ymd(d)}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+          dates = `${hm(start)}/${hm(ende)}`;
         } else {
           const morgen = new Date(t.d); morgen.setDate(morgen.getDate() + 1);
-          zeit = `DTSTART;VALUE=DATE:${tag}\r\nDTEND;VALUE=DATE:${morgen.getFullYear()}${pad(morgen.getMonth() + 1)}${pad(morgen.getDate())}`;
+          dates = `${ymd(t.d)}/${ymd(morgen)}`;
         }
-        const jetzt = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
-        const text = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//FF Holzkirchen//Termine//DE', 'BEGIN:VEVENT',
-          `UID:${tag}-${encodeURIComponent(t.titel).slice(0, 40)}@ff-holzkirchen-ufr.de`, `DTSTAMP:${jetzt}`, zeit,
-          `SUMMARY:${icsText(t.titel)}`, t.ort && `LOCATION:${icsText(t.ort)}`, t.info && `DESCRIPTION:${icsText(t.info)}`,
-          'END:VEVENT', 'END:VCALENDAR'].filter(Boolean).join('\r\n');
-        return 'data:text/calendar;charset=utf-8,' + encodeURIComponent(text);
+        const q = new URLSearchParams({ action: 'TEMPLATE', text: t.titel, dates, ctz: 'Europe/Berlin' });
+        if (t.ort) q.set('location', t.ort);
+        if (t.info) q.set('details', t.info);
+        return 'https://calendar.google.com/calendar/render?' + q;
       };
-      const kal = (t, label) => `<a class="tl-cal" href="${ics(t)}" download="${esc(t.titel.replace(/[^\wäöüÄÖÜß -]/g, '').trim().slice(0, 40) || 'Termin')}.ics">${label}</a>`;
+      const kal = (t, label) => `<a class="tl-cal" href="${esc(kalLink(t))}"${apple ? '' : ' target="_blank" rel="noopener"'}>${label}</a>`;
       const [n, ...rest] = termine;
       let html = `<article class="next-event">
         <div class="date-block"><span>${tag(n.d)}</span><strong>${n.d.getDate()}</strong><span>${mon(n.d)}</span></div>
