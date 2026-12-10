@@ -341,3 +341,4 @@ button, .btn, .tl-flyer, .emergency-num, .menu-btn, .nav a { -webkit-user-select
   .nav a:active { background: rgba(255,255,255,.1); }
 }
 .next-actions .tl-flyer { margin-left: 0; }
+@media (min-width: 601px) { .tl-actions { flex-direction: row-reverse; } }
