@@ -83,8 +83,8 @@ p { margin: 0 0 1em; }
 
 /* Termine */
 .termine { margin-top: 8px; }
-.termine-leer { background: #fff; border-radius: var(--radius); padding: 20px 24px; border-left: 4px solid var(--red); margin: 0; }
-.next-event { display: grid; grid-template-columns: 130px 1fr; gap: 28px; align-items: center; background: #fff; border-radius: var(--radius); padding: 24px; box-shadow: 0 8px 30px rgba(0,0,0,.06); border-top: 5px solid var(--red); }
+.termine-leer { background: #fff; border-radius: var(--radius); padding: 20px 24px; margin: 0; }
+.next-event { display: grid; grid-template-columns: 130px 1fr; gap: 28px; align-items: center; background: #fff; border-radius: var(--radius); padding: 24px; box-shadow: 0 8px 30px rgba(0,0,0,.06); }
 .date-block { background: var(--red); color: #fff; border-radius: 10px; text-align: center; padding: 16px 10px; display: grid; line-height: 1.05; font-weight: 800; }
 .date-block span { font-size: 1.2rem; letter-spacing: .04em; }
 .date-block strong { font-size: 3rem; }
@@ -123,7 +123,7 @@ p { margin: 0 0 1em; }
 
 /* Fahrzeuge */
 .vehicles { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.vehicle { background: #fff; border-radius: var(--radius); padding: 22px 24px; border-top: 4px solid var(--red); }
+.vehicle { background: #fff; border-radius: var(--radius); padding: 22px 24px; }
 .vehicle p { margin: 0; color: #333; }
 .callsign { display: inline-block; font-size: .9rem; font-weight: 600; color: var(--red); margin-bottom: 4px; }
 .vehicle h3 { font-size: 1.4rem; margin-bottom: .35em; }
@@ -158,9 +158,6 @@ p { margin: 0 0 1em; }
 .contact-links { list-style: none; padding: 0; margin: 0 0 16px; display: grid; gap: 10px; }
 .contact-links a { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; color: var(--ink); text-decoration: none; }
 .contact-links svg { width: 20px; height: 20px; color: var(--red); flex-shrink: 0; }
-.address { background: var(--bg-alt); border-radius: var(--radius); padding: 18px 20px; border-left: 4px solid var(--red); }
-.address address { font-style: normal; margin-bottom: 6px; }
-.address p { color: var(--muted); font-size: .92rem; margin-bottom: 14px; }
 .map { margin: 0; border-radius: var(--radius); overflow: hidden; border: 1px solid #dfe5d3; box-shadow: 0 10px 30px rgba(0,0,0,.08); background: #e9f1d7; }
 .map img { width: 100%; height: auto; }
 
@@ -285,7 +282,7 @@ button, .btn, .tl-flyer, .emergency-num, .menu-btn, .nav a { -webkit-user-select
 }
 
 /* Termine: Platzhalter in Kartengröße, geladene Termine blenden weich ein */
-.skeleton { min-height: 150px; background: linear-gradient(90deg, #fff 0%, #f7f5f2 50%, #fff 100%); border-top-color: var(--line); }
+.skeleton { min-height: 150px; background: linear-gradient(90deg, #fff 0%, #f7f5f2 50%, #fff 100%); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .termine > .next-event:not(.skeleton), .termine > .termin-liste, .termine > .termine-leer { transition: opacity .3s ease; @starting-style { opacity: 0; } }
 
