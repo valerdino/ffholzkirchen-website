@@ -8,9 +8,13 @@ if (menuBtn && nav) {
     const open = nav.classList.toggle('open');
     menuBtn.setAttribute('aria-expanded', open);
   });
-  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-    nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false);
-  }));
+  const zu = () => { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false); };
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', zu));
+  // Menü schließt beim Weiterscrollen und beim Tippen daneben
+  let startY = 0;
+  menuBtn.addEventListener('click', () => { startY = scrollY; });
+  addEventListener('scroll', () => { if (nav.classList.contains('open') && Math.abs(scrollY - startY) > 24) zu(); }, { passive: true });
+  document.addEventListener('pointerdown', e => { if (nav.classList.contains('open') && !nav.contains(e.target) && !menuBtn.contains(e.target)) zu(); });
 }
 
 // Jahreszahlen – aktualisieren sich jedes Jahr von selbst

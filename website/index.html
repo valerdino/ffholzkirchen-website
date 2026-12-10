@@ -296,13 +296,13 @@
           <h3>${esc(n.titel)}</h3>
           <p class="next-meta">${lang(n.d)}${n.uhrzeit ? ' · ' + esc(n.uhrzeit) + ' Uhr' : ''}${n.ort ? '<br>' + esc(n.ort) : ''}</p>
           ${n.info ? `<p>${esc(n.info)}</p>` : ''}
-          <p class="next-actions">${kal(n, 'In Kalender übernehmen')}${n.flyer ? `<a class="tl-flyer" href="${esc(n.flyer)}" target="_blank" rel="noopener">Flyer ansehen</a>` : ''}</p>
+          <p class="next-actions">${n.flyer ? `<a class="tl-flyer" href="${esc(n.flyer)}" target="_blank" rel="noopener">Flyer ansehen</a>` : ''}${kal(n, 'In Kalender übernehmen')}</p>
         </div>
       </article>`;
       if (rest.length) html += '<ul class="termin-liste">' + rest.map(t => `<li>
           <span class="tl-date">${t.d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' })}</span>
           <span><strong>${esc(t.titel)}</strong><small>${[t.uhrzeit && t.uhrzeit + ' Uhr', t.ort, t.info].filter(Boolean).map(esc).join(' · ')}</small></span>
-          <span class="tl-actions">${kal(t, 'Kalender')}${t.flyer ? `<a class="tl-flyer" href="${esc(t.flyer)}" target="_blank" rel="noopener">Flyer</a>` : ''}</span>
+          <span class="tl-actions">${t.flyer ? `<a class="tl-flyer" href="${esc(t.flyer)}" target="_blank" rel="noopener">Flyer</a>` : ''}${kal(t, 'Kalender')}</span>
         </li>`).join('') + '</ul>';
       box.innerHTML = html;
       window.ffEffects && window.ffEffects(box);
