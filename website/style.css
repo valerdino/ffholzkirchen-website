@@ -340,3 +340,4 @@ button, .btn, .tl-flyer, .emergency-num, .menu-btn, .nav a { -webkit-user-select
   .nav a { padding: 10px 14px; font-size: 1.05rem; line-height: 1.3; font-weight: 600; border-radius: 10px; }
   .nav a:active { background: rgba(255,255,255,.1); }
 }
+.next-actions .tl-flyer { margin-left: 0; }
