@@ -148,6 +148,14 @@ p { margin: 0 0 1em; }
 .checks li { padding-left: 26px; position: relative; }
 .checks li::before { content: "✓"; position: absolute; left: 0; font-weight: 900; color: var(--yellow); }
 
+/* Chronik-Hinweis */
+.chronik-teaser { display: flex; align-items: center; gap: 16px; padding: 10px 18px 10px 10px; border-radius: var(--radius); background: var(--bg-alt); border: 1px solid var(--line); color: var(--ink); text-decoration: none; max-width: 440px; }
+.chronik-teaser:hover { border-color: var(--red); box-shadow: 0 8px 24px rgba(0,0,0,.08); }
+.chronik-teaser img { width: 92px; height: 72px; object-fit: cover; border-radius: 10px; flex-shrink: 0; }
+.chronik-teaser small { display: block; font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--red); }
+.chronik-teaser strong { display: block; font-size: 1.1rem; line-height: 1.25; }
+.chronik-teaser em { display: block; font-style: normal; font-size: .9rem; color: var(--red); font-weight: 600; margin-top: 2px; }
+
 /* Kontakt & Anfahrt */
 .contact { display: grid; grid-template-columns: .75fr 1.25fr; gap: clamp(24px, 4vw, 48px); align-items: center; }
 .contact-links { list-style: none; padding: 0; margin: 0 0 20px; display: grid; gap: 6px; }
