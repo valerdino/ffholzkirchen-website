@@ -1,0 +1,45 @@
+# Veröffentlicht die Website auf GitHub Pages.
+# Läuft bei jeder Änderung und zusätzlich jede Stunde, damit neue Termine
+# aus der Google-Tabelle auf die Seite kommen (Besucher verbinden sich nie mit Google).
+name: Website veröffentlichen
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Klappt der Abruf nicht, bricht der Lauf ab und die bisherige Seite bleibt online.
+      - name: Termine aus Google-Tabelle holen
+        run: |
+          curl -fsSL --retry 3 -o website/termine.csv \
+            "https://docs.google.com/spreadsheets/d/e/2PACX-1vRxgNsl5-x10E4A-yi7MRTvhFS8W52EYaX3n-OhTJdAuDfO_j64w-Wh2Hm7AU7X1uc0U5ewxn4la1Vw/pub?gid=1015565321&single=true&output=csv"
+      - name: Kalenderdateien erzeugen
+        run: TZ=Europe/Berlin node werkzeuge/termine/build.mjs
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: website
+      - id: deployment
+        uses: actions/deploy-pages@v4

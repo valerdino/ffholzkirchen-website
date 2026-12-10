@@ -12,7 +12,7 @@
   <link rel="icon" href="img/favicon-64.png" type="image/png">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="style.css?v=202612101604">
+  <link rel="stylesheet" href="style.css?v=202612101830">
 </head>
 <body>
 
@@ -71,10 +71,11 @@
     <div class="wrap" data-reveal>
       <h2>Termine</h2>
       <!--
-        TERMINE: kommen aus der Google-Tabelle. Netlify holt sie über die Datei _redirects ab,
-        damit Besucher keine Verbindung zu Google aufbauen. Der Tabellen-Link steht in _redirects.
+        TERMINE: kommen aus der Google-Tabelle. Die GitHub Action (.github/workflows/pages.yml)
+        holt sie stündlich als termine.csv auf unsere Seite, damit Besucher keine Verbindung
+        zu Google aufbauen. Der Tabellen-Link steht in der Action.
       -->
-      <div id="termine-liste" class="termine" data-src="/termine.csv">
+      <div id="termine-liste" class="termine" data-src="termine.csv">
         <div class="next-event skeleton" aria-hidden="true"></div><p class="sr-only">Termine werden geladen …</p>
       </div>
     </div>
@@ -217,7 +218,7 @@
   <p class="lightbox-cap"></p>
 </dialog>
 
-<script src="site.js?v=202612101604"></script>
+<script src="site.js?v=202612101830"></script>
 <script>
   // Termine aus Google-Tabelle (CSV) laden
   (async () => {
@@ -258,20 +259,17 @@
       const tag = d => d.toLocaleDateString('de-DE', { weekday: 'short' });
       const mon = d => d.toLocaleDateString('de-DE', { month: 'short' });
       const lang = d => d.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-      // Kalendereintrag: iPhone/iPad/Mac bekommen eine Kalenderdatei vom Server (öffnet direkt den Kalender),
+      // Kalendereintrag: iPhone/iPad/Mac bekommen eine Kalenderdatei von unserer Seite (öffnet direkt den Kalender),
       // alle anderen Geräte die Vorlage von Google Kalender. Mit Uhrzeit 2 Stunden, ohne Uhrzeit ganztägig.
       const apple = /iPhone|iPad|Macintosh/.test(navigator.userAgent);
       const pad = x => String(x).padStart(2, '0');
       const ymd = d => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}`;
+      // muss zu slug() in werkzeuge/termine/build.mjs passen
+      const slug = s => s.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
+        .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40).replace(/-+$/, '') || 'termin';
       const kalLink = t => {
         const z = /^(\d{1,2}):(\d{2})$/.exec(t.uhrzeit);
-        if (apple) {
-          const q = new URLSearchParams({ titel: t.titel, datum: ymd(t.d) });
-          if (z) q.set('zeit', pad(z[1]) + z[2]);
-          if (t.ort) q.set('ort', t.ort);
-          if (t.info) q.set('info', t.info);
-          return '/termin.ics?' + q;
-        }
+        if (apple) return `kalender/${ymd(t.d)}-${slug(t.titel)}.ics`;
         let dates;
         if (z) {
           const start = new Date(t.d); start.setHours(+z[1], +z[2]);

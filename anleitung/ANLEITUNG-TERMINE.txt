@@ -20,7 +20,7 @@ Spalten (Zeile 1, nicht ändern):  Datum | Uhrzeit | Titel | Ort | Info | Flyer
 
 - Das Blatt "Termine" nicht löschen oder ersetzen (die Website ist fest mit genau diesem Blatt verknüpft).
 - Reihenfolge egal, vergangene Termine verschwinden automatisch.
-- Änderungen sind nach ca. 5 Minuten online.
+- Änderungen sind spätestens nach etwa einer Stunde online.
 - Alles in der Tabelle ist öffentlich – keine internen Infos eintragen.
 - Die Tabelle muss "Im Web veröffentlicht" bleiben.
 
