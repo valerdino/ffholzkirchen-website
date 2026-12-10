@@ -292,3 +292,11 @@ button, .btn, .tl-flyer, .emergency-num, .menu-btn, .nav a { -webkit-user-select
 .contact-addr address { font-style: normal; font-weight: 600; }
 .contact-addr a { font-weight: 700; color: var(--red); }
 .contact-addr address span { font-weight: 400; }
+
+/* Vergrößerbare Bilder */
+.zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: inherit; transition: scale .16s var(--ease-out); }
+.zoom:active { scale: .985; }
+.timeline .zoom { border-radius: 10px; }
+.lightbox-cap { margin: 10px 0 0; color: #fff; text-align: center; font-size: .95rem; }
+.lightbox-cap:empty { display: none; }
+.lightbox img { width: min(92vw, 960px); height: auto; max-height: 82vh; object-fit: contain; }

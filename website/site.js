@@ -27,9 +27,11 @@ onScroll();
 // Bildansicht für die Fotos
 const box = document.querySelector('.lightbox');
 if (box) {
-  const boxImg = box.querySelector('img');
+  const boxImg = box.querySelector('img'), boxCap = box.querySelector('.lightbox-cap');
   document.querySelectorAll('[data-full]').forEach(b => b.addEventListener('click', () => {
-    boxImg.src = b.dataset.full; boxImg.alt = b.querySelector('img').alt; box.showModal();
+    boxImg.src = b.dataset.full; boxImg.alt = b.querySelector('img').alt;
+    if (boxCap) boxCap.textContent = b.dataset.caption || '';
+    box.showModal();
   }));
   box.addEventListener('click', e => { if (e.target === box) box.close(); });
 }
