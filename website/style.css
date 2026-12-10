@@ -326,3 +326,6 @@ button, .btn, .tl-flyer, .emergency-num, .menu-btn, .nav a { -webkit-user-select
 .chronik-teaser { border-color: transparent; }
 .skeleton { background: linear-gradient(90deg, var(--card) 0%, #f8f8f9 50%, var(--card) 100%); }
 #termine { border-top: 1px solid var(--line); }
+
+.nowrap { white-space: nowrap; }
+.contact-addr small { display: block; color: var(--muted); font-size: .9rem; margin: 2px 0 4px; }
