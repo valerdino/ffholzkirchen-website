@@ -1,0 +1,19 @@
+[out:json][timeout:60];
+(
+  way["highway"](49.766,9.650,49.795,9.716);
+  way["waterway"](49.766,9.650,49.795,9.716);
+  way["natural"~"wood|water|scrub|grassland"](49.766,9.650,49.795,9.716);
+  way["landuse"](49.766,9.650,49.795,9.716);
+  relation["landuse"](49.766,9.650,49.795,9.716);
+  relation["natural"="wood"](49.766,9.650,49.795,9.716);
+  way["leisure"](49.766,9.650,49.795,9.716);
+  way["building"](49.766,9.650,49.795,9.716);
+  node["amenity"~"townhall|place_of_worship|fire_station"](49.766,9.650,49.795,9.716);
+  way["amenity"~"townhall|place_of_worship|fire_station"](49.766,9.650,49.795,9.716);
+  node["place"](49.75,9.62,49.81,9.75);
+  node["historic"](49.766,9.650,49.795,9.716);
+  way["historic"](49.766,9.650,49.795,9.716);
+);
+out body;
+>;
+out skel qt;
