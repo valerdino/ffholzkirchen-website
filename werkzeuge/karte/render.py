@@ -156,7 +156,7 @@ poi(49.78088382, 9.68034505, 'Benediktushof', CLOISTER, dx=14, dy=18 if big else
 pit = [e for e in ways.values() if e.get('tags', {}).get('leisure') == 'pitch' and e.get('tags', {}).get('sport') == 'soccer']
 # Sportplatz Holzkirchen = der nördliche bei 49.786
 sx_, sy_ = 49.7863, 9.67315
-# Sportplatz als Richtungsschild (siehe chips.json)
+poi(sx_, sy_, 'Sportplatz', BALL, dx=14, dy=5)
 
 # Ortsname
 x, y = P(*((49.7852, 9.6880) if variant == 'desktop' else (49.7852, 9.6858)))
